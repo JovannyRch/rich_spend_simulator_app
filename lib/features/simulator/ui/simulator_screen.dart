@@ -30,7 +30,7 @@ class _SimulatorScreenState extends State<SimulatorScreen> {
   final _adService = AdServiceFactory.create(AdConfig.production);
   final _peopleRepo = LocalWealthyPersonRepository();
   final _itemsRepo = LocalPurchasableItemRepository();
-  
+
   List<WealthyPerson> _people = [];
   List<PurchasableItem> _items = [];
   bool _isLoading = true;
@@ -52,7 +52,7 @@ class _SimulatorScreenState extends State<SimulatorScreen> {
     final people = await _peopleRepo.getAll();
     final items = await _itemsRepo.getAll();
     final featured = await _peopleRepo.getFeatured();
-    
+
     setState(() {
       _people = people;
       _items = items;
@@ -145,7 +145,7 @@ class _SimulatorScreenState extends State<SimulatorScreen> {
 
   Future<void> _handleWatchAdForMoney() async {
     final l10n = AppLocalizations.of(context)!;
-    
+
     // Load rewarded ad
     final loaded = await _adService.loadRewardedAd();
     if (!loaded) {
@@ -163,13 +163,13 @@ class _SimulatorScreenState extends State<SimulatorScreen> {
 
     // Show rewarded ad
     final rewardGranted = await _adService.showRewardedAd();
-    
+
     if (rewardGranted && mounted) {
       // Grant reward: add $1 billion to remaining fortune
       setState(() {
         spendingManager.remainingFortune += 1000000000; // $1 billion
       });
-      
+
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(l10n.moneyEarned),
@@ -186,10 +186,7 @@ class _SimulatorScreenState extends State<SimulatorScreen> {
       transitionBuilder: (Widget child, Animation<double> animation) {
         return ScaleTransition(
           scale: animation,
-          child: FadeTransition(
-            opacity: animation,
-            child: child,
-          ),
+          child: FadeTransition(opacity: animation, child: child),
         );
       },
       child: Text(
@@ -198,7 +195,9 @@ class _SimulatorScreenState extends State<SimulatorScreen> {
         style: TextStyle(
           fontSize: 28,
           fontWeight: FontWeight.bold,
-          color: spendingManager.remainingFortune > 0 ? Colors.green : Colors.red,
+          color: spendingManager.remainingFortune > 0
+              ? Colors.green
+              : Colors.red,
         ),
       ),
     );
@@ -207,15 +206,11 @@ class _SimulatorScreenState extends State<SimulatorScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    
+
     if (_isLoading) {
-      return const Scaffold(
-        body: Center(
-          child: CircularProgressIndicator(),
-        ),
-      );
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
-    
+
     return Scaffold(
       /* appBar: AppBar(
         title: Text(l10n.appTitle),
@@ -236,311 +231,403 @@ class _SimulatorScreenState extends State<SimulatorScreen> {
               child: Column(
                 children: [
                   // Fixed top section - Fortune display
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(24),
-              decoration: BoxDecoration(
-                color: Colors.deepPurple.shade50,
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.1),
-                    blurRadius: 4,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
-              ),
-              child: Column(
-                children: [
-                  Row(
-                    children: [
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(12),
-                        child: Image.network(
-                          spendingManager.wealthyPerson.image,
-                          width: 70,
-                          height: 70,
-                          fit: BoxFit.cover,
-                          errorBuilder: (context, error, stackTrace) {
-                            return Container(
-                              width: 70,
-                              height: 70,
-                              color: Colors.grey.shade300,
-                              child: Icon(
-                                Icons.person,
-                                size: 40,
-                                color: Colors.grey.shade600,
-                              ),
-                            );
-                          },
-                          loadingBuilder: (context, child, loadingProgress) {
-                            if (loadingProgress == null) return child;
-                            return Container(
-                              width: 70,
-                              height: 70,
-                              color: Colors.grey.shade200,
-                              child: Center(
-                                child: CircularProgressIndicator(
-                                  value: loadingProgress.expectedTotalBytes != null
-                                      ? loadingProgress.cumulativeBytesLoaded /
-                                          loadingProgress.expectedTotalBytes!
-                                      : null,
-                                  strokeWidth: 2,
-                                ),
-                              ),
-                            );
-                          },
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(24),
+                    decoration: BoxDecoration(
+                      color: Colors.deepPurple.shade50,
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.1),
+                          blurRadius: 4,
+                          offset: const Offset(0, 2),
                         ),
-                      ),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                      ],
+                    ),
+                    child: Column(
+                      children: [
+                        Row(
                           children: [
-                            Text(
-                              spendingManager.wealthyPerson.name,
-                              style: const TextStyle(
-                                fontSize: 24,
-                                fontWeight: FontWeight.bold,
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(12),
+                              child: Image.network(
+                                spendingManager.wealthyPerson.image,
+                                width: 70,
+                                height: 70,
+                                fit: BoxFit.cover,
+                                errorBuilder: (context, error, stackTrace) {
+                                  return Container(
+                                    width: 70,
+                                    height: 70,
+                                    color: Colors.grey.shade300,
+                                    child: Icon(
+                                      Icons.person,
+                                      size: 40,
+                                      color: Colors.grey.shade600,
+                                    ),
+                                  );
+                                },
+                                loadingBuilder:
+                                    (context, child, loadingProgress) {
+                                      if (loadingProgress == null) return child;
+                                      return Container(
+                                        width: 70,
+                                        height: 70,
+                                        color: Colors.grey.shade200,
+                                        child: Center(
+                                          child: CircularProgressIndicator(
+                                            value:
+                                                loadingProgress
+                                                        .expectedTotalBytes !=
+                                                    null
+                                                ? loadingProgress
+                                                          .cumulativeBytesLoaded /
+                                                      loadingProgress
+                                                          .expectedTotalBytes!
+                                                : null,
+                                            strokeWidth: 2,
+                                          ),
+                                        ),
+                                      );
+                                    },
                               ),
                             ),
-                            const SizedBox(height: 4),
-                            Text(
-                              l10n.netWorth(currencyService.formatAmount(spendingManager.wealthyPerson.netWorth)),
-                              style: TextStyle(
-                                fontSize: 16,
-                                color: Colors.grey.shade700,
+                            const SizedBox(width: 16),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    spendingManager.wealthyPerson.name,
+                                    style: const TextStyle(
+                                      fontSize: 24,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    l10n.netWorth(
+                                      currencyService.formatAmount(
+                                        spendingManager.wealthyPerson.netWorth,
+                                      ),
+                                    ),
+                                    style: TextStyle(
+                                      fontSize: 16,
+                                      color: Colors.grey.shade700,
+                                    ),
+                                  ),
+                                ],
                               ),
+                            ),
+                            Column(
+                              children: [
+                                OutlinedButton.icon(
+                                  onPressed: _selectWealthyPerson,
+                                  icon: const Icon(Icons.swap_horiz, size: 18),
+                                  label: Text(l10n.change),
+                                  style: OutlinedButton.styleFrom(
+                                    foregroundColor: Colors.deepPurple,
+                                    side: const BorderSide(
+                                      color: Colors.deepPurple,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(height: 8),
+                                IconButton(
+                                  onPressed: () =>
+                                      _ratingService.requestReview(),
+                                  icon: const Icon(Icons.star_border),
+                                  tooltip: l10n.rateApp,
+                                  style: IconButton.styleFrom(
+                                    foregroundColor: Colors.amber,
+                                    backgroundColor: Colors.amber.shade50,
+                                  ),
+                                ),
+                              ],
                             ),
                           ],
                         ),
-                      ),
-                      OutlinedButton.icon(
-                        onPressed: _selectWealthyPerson,
-                        icon: const Icon(Icons.swap_horiz, size: 18),
-                        label: Text(l10n.change),
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: Colors.deepPurple,
-                          side: const BorderSide(color: Colors.deepPurple),
+                        const SizedBox(height: 16),
+                        Text(
+                          l10n.remainingFortune,
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w500,
+                          ),
                         ),
-                      ),
-                      const SizedBox(width: 8),
-                      IconButton(
-                        onPressed: () => _ratingService.requestReview(),
-                        icon: const Icon(Icons.star_border),
-                        tooltip: l10n.rateApp,
-                        style: IconButton.styleFrom(
-                          foregroundColor: Colors.amber,
-                          backgroundColor: Colors.amber.shade50,
+                        const SizedBox(height: 4),
+                        _buildAnimatedFortuneDisplay(),
+                        const SizedBox(height: 16),
+                        FortuneProgressBar(
+                          currentAmount: spendingManager.remainingFortune,
+                          initialAmount: spendingManager.wealthyPerson.netWorth,
                         ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    l10n.remainingFortune,
-                    style: const TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
+                        const SizedBox(height: 12),
+                        ElevatedButton.icon(
+                          onPressed: _handleWatchAdForMoney,
+                          icon: const Icon(Icons.play_circle_outline),
+                          label: Text(l10n.watchAdToEarn),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.amber,
+                            foregroundColor: Colors.black,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 20,
+                              vertical: 12,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  const SizedBox(height: 4),
-                  _buildAnimatedFortuneDisplay(),
-                  const SizedBox(height: 16),
-                  FortuneProgressBar(
-                    currentAmount: spendingManager.remainingFortune,
-                    initialAmount: spendingManager.wealthyPerson.netWorth,
-                  ),
-                  const SizedBox(height: 12),
-                  ElevatedButton.icon(
-                    onPressed: _handleWatchAdForMoney,
-                    icon: const Icon(Icons.play_circle_outline),
-                    label: Text(l10n.watchAdToEarn),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.amber,
-                      foregroundColor: Colors.black,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 20,
-                        vertical: 12,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            // Scrollable list of purchasable items
-            Expanded(
-              child: ListView.builder(
-                padding: const EdgeInsets.all(16),
-                itemCount: _items.length,
-                itemBuilder: (context, index) {
-                  final item = _items[index];
-                  final quantity = spendingManager.getQuantity(item.id);
-                  final canAfford = spendingManager.canAfford(item);
-        
-                  return AnimatedScale(
-                    scale: 1.0,
-                    duration: const Duration(milliseconds: 200),
-                    child: AnimatedOpacity(
-                      opacity: canAfford ? 1.0 : 0.6,
-                      duration: const Duration(milliseconds: 300),
-                      child: Card(
-                        margin: const EdgeInsets.only(bottom: 12),
-                        elevation: canAfford ? 2 : 1,
-                        child: Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: Row(
-                            children: [
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(8),
-                                child: Image.network(
-                                  item.image,
-                                  width: 60,
-                                  height: 60,
-                                  fit: BoxFit.cover,
-                                  errorBuilder: (context, error, stackTrace) {
-                                    return Container(
-                                      width: 60,
-                                      height: 60,
-                                      color: Colors.grey.shade300,
-                                      child: Icon(
-                                        Icons.shopping_bag,
-                                        color: Colors.grey.shade600,
-                                      ),
-                                    );
-                                  },
-                                  loadingBuilder: (context, child, loadingProgress) {
-                                    if (loadingProgress == null) return child;
-                                    return Container(
-                                      width: 60,
-                                      height: 60,
-                                      color: Colors.grey.shade200,
-                                      child: Center(
-                                        child: CircularProgressIndicator(
-                                          value: loadingProgress.expectedTotalBytes != null
-                                              ? loadingProgress.cumulativeBytesLoaded /
-                                                  loadingProgress.expectedTotalBytes!
-                                              : null,
-                                          strokeWidth: 2,
-                                        ),
-                                      ),
-                                    );
-                                  },
-                                ),
-                              ),
-                              const SizedBox(width: 16),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
+                  // Scrollable list of purchasable items
+                  Expanded(
+                    child: ListView.builder(
+                      padding: const EdgeInsets.all(16),
+                      itemCount: _items.length,
+                      itemBuilder: (context, index) {
+                        final item = _items[index];
+                        final quantity = spendingManager.getQuantity(item.id);
+                        final canAfford = spendingManager.canAfford(item);
+
+                        return AnimatedScale(
+                          scale: 1.0,
+                          duration: const Duration(milliseconds: 200),
+                          child: AnimatedOpacity(
+                            opacity: canAfford ? 1.0 : 0.6,
+                            duration: const Duration(milliseconds: 300),
+                            child: Card(
+                              margin: const EdgeInsets.only(bottom: 12),
+                              elevation: canAfford ? 2 : 1,
+                              child: Padding(
+                                padding: const EdgeInsets.all(16),
+                                child: Row(
                                   children: [
-                                    Text(
-                                      item.name,
-                                      style: const TextStyle(
-                                        fontSize: 18,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 4),
-                                    Text(
-                                      currencyService.formatAmount(item.price),
-                                      style: TextStyle(
-                                        fontSize: 16,
-                                        color: Colors.grey.shade700,
-                                      ),
-                                    ),
-                                    AnimatedSwitcher(
-                                      duration: const Duration(milliseconds: 300),
-                                      transitionBuilder: (child, animation) {
-                                        return FadeTransition(
-                                          opacity: animation,
-                                          child: SlideTransition(
-                                            position: Tween<Offset>(
-                                              begin: const Offset(0, -0.5),
-                                              end: Offset.zero,
-                                            ).animate(animation),
-                                            child: child,
-                                          ),
-                                        );
-                                      },
-                                      child: quantity > 0
-                                          ? Padding(
-                                              key: ValueKey<int>(quantity),
-                                              padding: const EdgeInsets.only(top: 8),
-                                              child: Text(
-                                                l10n.owned(quantity),
-                                                style: TextStyle(
-                                                  fontSize: 14,
-                                                  color: Colors.blue.shade700,
-                                                  fontWeight: FontWeight.w500,
+                                    ClipRRect(
+                                      borderRadius: BorderRadius.circular(8),
+                                      child: Image.network(
+                                        item.image,
+                                        width: 60,
+                                        height: 60,
+                                        fit: BoxFit.cover,
+                                        errorBuilder:
+                                            (context, error, stackTrace) {
+                                              return Container(
+                                                width: 60,
+                                                height: 60,
+                                                color: Colors.grey.shade300,
+                                                child: Icon(
+                                                  Icons.shopping_bag,
+                                                  color: Colors.grey.shade600,
                                                 ),
+                                              );
+                                            },
+                                        loadingBuilder: (context, child, loadingProgress) {
+                                          if (loadingProgress == null)
+                                            return child;
+                                          return Container(
+                                            width: 60,
+                                            height: 60,
+                                            color: Colors.grey.shade200,
+                                            child: Center(
+                                              child: CircularProgressIndicator(
+                                                value:
+                                                    loadingProgress
+                                                            .expectedTotalBytes !=
+                                                        null
+                                                    ? loadingProgress
+                                                              .cumulativeBytesLoaded /
+                                                          loadingProgress
+                                                              .expectedTotalBytes!
+                                                    : null,
+                                                strokeWidth: 2,
                                               ),
-                                            )
-                                          : const SizedBox.shrink(
-                                              key: ValueKey<int>(0),
                                             ),
+                                          );
+                                        },
+                                      ),
                                     ),
-                                  ],
-                                ),
-                              ),
-                              const SizedBox(width: 16),
-                              Column(
-                                children: [
-                                  _AnimatedBuyButton(
-                                    canAfford: canAfford,
-                                    onPressed: () => _handleBuyItem(item),
-                                    label: l10n.buy,
-                                  ),
-                                  if (canAfford)
-                                    Padding(
-                                      padding: const EdgeInsets.only(top: 8),
+                                    const SizedBox(width: 16),
+                                    Expanded(
                                       child: Column(
-                                        mainAxisSize: MainAxisSize.min,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         children: [
-                                          OutlinedButton.icon(
-                                            onPressed: () => _handleBuyMultiple(item, 10),
-                                            icon: const Icon(Icons.add, size: 16),
-                                            label: const Text('x10', style: TextStyle(fontSize: 12)),
-                                            style: OutlinedButton.styleFrom(
-                                              backgroundColor: Colors.deepPurple.shade50,
-                                              foregroundColor: Colors.deepPurple,
-                                              side: BorderSide(color: Colors.deepPurple.shade200),
-                                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                                              minimumSize: const Size(60, 32),
+                                          Text(
+                                            item.name,
+                                            style: const TextStyle(
+                                              fontSize: 18,
+                                              fontWeight: FontWeight.bold,
                                             ),
                                           ),
-                                          const SizedBox(width: 4),
-                                          OutlinedButton.icon(
-                                            onPressed: () => _handleBuyMultiple(item, 100),
-                                            icon: const Icon(Icons.add_circle, size: 16),
-                                            label: const Text('x100', style: TextStyle(fontSize: 12)),
-                                            style: OutlinedButton.styleFrom(
-                                              backgroundColor: Colors.deepPurple.shade100,
-                                              foregroundColor: Colors.deepPurple,
-                                              side: BorderSide(color: Colors.deepPurple.shade300),
-                                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                                              minimumSize: const Size(70, 32),
+                                          const SizedBox(height: 4),
+                                          Text(
+                                            currencyService.formatAmount(
+                                              item.price,
                                             ),
+                                            style: TextStyle(
+                                              fontSize: 16,
+                                              color: Colors.grey.shade700,
+                                            ),
+                                          ),
+                                          AnimatedSwitcher(
+                                            duration: const Duration(
+                                              milliseconds: 300,
+                                            ),
+                                            transitionBuilder:
+                                                (child, animation) {
+                                                  return FadeTransition(
+                                                    opacity: animation,
+                                                    child: SlideTransition(
+                                                      position: Tween<Offset>(
+                                                        begin: const Offset(
+                                                          0,
+                                                          -0.5,
+                                                        ),
+                                                        end: Offset.zero,
+                                                      ).animate(animation),
+                                                      child: child,
+                                                    ),
+                                                  );
+                                                },
+                                            child: quantity > 0
+                                                ? Padding(
+                                                    key: ValueKey<int>(
+                                                      quantity,
+                                                    ),
+                                                    padding:
+                                                        const EdgeInsets.only(
+                                                          top: 8,
+                                                        ),
+                                                    child: Text(
+                                                      l10n.owned(quantity),
+                                                      style: TextStyle(
+                                                        fontSize: 14,
+                                                        color: Colors
+                                                            .blue
+                                                            .shade700,
+                                                        fontWeight:
+                                                            FontWeight.w500,
+                                                      ),
+                                                    ),
+                                                  )
+                                                : const SizedBox.shrink(
+                                                    key: ValueKey<int>(0),
+                                                  ),
                                           ),
                                         ],
                                       ),
                                     ),
-                                ],
+                                    const SizedBox(width: 16),
+                                    Column(
+                                      children: [
+                                        _AnimatedBuyButton(
+                                          canAfford: canAfford,
+                                          onPressed: () => _handleBuyItem(item),
+                                          label: l10n.buy,
+                                        ),
+                                        if (canAfford)
+                                          Padding(
+                                            padding: const EdgeInsets.only(
+                                              top: 8,
+                                            ),
+                                            child: Column(
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                OutlinedButton.icon(
+                                                  onPressed: () =>
+                                                      _handleBuyMultiple(
+                                                        item,
+                                                        10,
+                                                      ),
+                                                  icon: const Icon(
+                                                    Icons.add,
+                                                    size: 16,
+                                                  ),
+                                                  label: const Text(
+                                                    'x10',
+                                                    style: TextStyle(
+                                                      fontSize: 12,
+                                                    ),
+                                                  ),
+                                                  style: OutlinedButton.styleFrom(
+                                                    backgroundColor: Colors
+                                                        .deepPurple
+                                                        .shade50,
+                                                    foregroundColor:
+                                                        Colors.deepPurple,
+                                                    side: BorderSide(
+                                                      color: Colors
+                                                          .deepPurple
+                                                          .shade200,
+                                                    ),
+                                                    padding:
+                                                        const EdgeInsets.symmetric(
+                                                          horizontal: 8,
+                                                          vertical: 4,
+                                                        ),
+                                                    minimumSize: const Size(
+                                                      60,
+                                                      32,
+                                                    ),
+                                                  ),
+                                                ),
+                                                const SizedBox(width: 4),
+                                                OutlinedButton.icon(
+                                                  onPressed: () =>
+                                                      _handleBuyMultiple(
+                                                        item,
+                                                        100,
+                                                      ),
+                                                  icon: const Icon(
+                                                    Icons.add_circle,
+                                                    size: 16,
+                                                  ),
+                                                  label: const Text(
+                                                    'x100',
+                                                    style: TextStyle(
+                                                      fontSize: 12,
+                                                    ),
+                                                  ),
+                                                  style: OutlinedButton.styleFrom(
+                                                    backgroundColor: Colors
+                                                        .deepPurple
+                                                        .shade100,
+                                                    foregroundColor:
+                                                        Colors.deepPurple,
+                                                    side: BorderSide(
+                                                      color: Colors
+                                                          .deepPurple
+                                                          .shade300,
+                                                    ),
+                                                    padding:
+                                                        const EdgeInsets.symmetric(
+                                                          horizontal: 8,
+                                                          vertical: 4,
+                                                        ),
+                                                    minimumSize: const Size(
+                                                      70,
+                                                      32,
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
                               ),
-                            ],
+                            ),
                           ),
-                        ),
-                      ),
+                        );
+                      },
                     ),
-                  );
-                },
-              ),
-            ),
+                  ),
                 ],
               ),
             ),
-            BannerAdWidget(
-              adService: _adService,
-              config: _adConfig,
-            ),
+            BannerAdWidget(adService: _adService, config: _adConfig),
           ],
         ),
       ),
@@ -590,10 +677,7 @@ class _AnimatedBuyButtonState extends State<_AnimatedBuyButton> {
           backgroundColor: Colors.deepPurple,
           foregroundColor: Colors.white,
           disabledBackgroundColor: Colors.grey.shade300,
-          padding: const EdgeInsets.symmetric(
-            horizontal: 24,
-            vertical: 12,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
         ),
         child: Text(widget.label),
       ),
