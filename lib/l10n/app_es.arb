@@ -1,0 +1,22 @@
+{
+  "@@locale": "es",
+  "adNotAvailable": "Anuncio no disponible. Inténtalo más tarde.",
+  "appTitle": "Gasta como millonario",
+  "boughtItems": "¡Compraste {count} {itemName}!",
+  "buy": "Comprar",
+  "buyMultiple10": "Comprar 10",
+  "buyMultiple100": "Comprar 100",
+  "cancel": "Cancelar",
+  "change": "Cambiar",
+  "chooseFortuneToSpend": "Elige la fortuna que quieres gastar",
+  "insufficientFunds": "¡Fondos insuficientes!",
+  "moneyEarned": "¡$1,000,000,000 ganados! 🎉",
+  "netWorth": "Patrimonio: {amount}",
+  "nowSpending": "¡Ahora gastando la fortuna de {name}!",
+  "owned": "Posees: {count}",
+  "remainingFortune": "Fortuna Restante",
+  "selectPerson": "Seleccionar Persona",
+  "selectWealthyPerson": "Seleccionar Persona Adinerada",
+  "watchAdToEarn": "Ver Anuncio para Ganar $1B",
+  "rateApp": "Calificar App"
+}

@@ -1,0 +1,102 @@
+{
+  "@@locale": "en",
+  "appTitle": "Rich Spend Simulator",
+  "@appTitle": {
+    "description": "The title of the application"
+  },
+  "selectPerson": "Select Person",
+  "@selectPerson": {
+    "description": "Tooltip for person selector button"
+  },
+  "change": "Change",
+  "@change": {
+    "description": "Button to change wealthy person"
+  },
+  "netWorth": "Net Worth: {amount}",
+  "@netWorth": {
+    "description": "Label showing net worth",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "remainingFortune": "Remaining Fortune",
+  "@remainingFortune": {
+    "description": "Label for remaining fortune display"
+  },
+  "buy": "Buy",
+  "@buy": {
+    "description": "Button text to purchase an item"
+  },
+  "owned": "Owned: {count}",
+  "@owned": {
+    "description": "Shows quantity of items owned",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "selectWealthyPerson": "Select Wealthy Person",
+  "@selectWealthyPerson": {
+    "description": "Title of person selector dialog"
+  },
+  "chooseFortuneToSpend": "Choose whose fortune to spend",
+  "@chooseFortuneToSpend": {
+    "description": "Subtitle in person selector dialog"
+  },
+  "cancel": "Cancel",
+  "@cancel": {
+    "description": "Cancel button text"
+  },
+  "nowSpending": "Now spending {name}'s fortune!",
+  "@nowSpending": {
+    "description": "Snackbar message when person is selected",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "insufficientFunds": "Insufficient funds!",
+  "@insufficientFunds": {
+    "description": "Error message when cannot afford item"
+  },
+  "boughtItems": "Bought {count} {itemName}!",
+  "@boughtItems": {
+    "description": "Success message when multiple items purchased",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "itemName": {
+        "type": "String"
+      }
+    }
+  },
+  "adNotAvailable": "Ad not available. Try again later.",
+  "@adNotAvailable": {
+    "description": "Message when ad fails to load"
+  },
+  "moneyEarned": "$1,000,000,000 earned! 🎉",
+  "@moneyEarned": {
+    "description": "Success message after watching rewarded ad"
+  },
+  "watchAdToEarn": "Watch Ad to Earn $1B",
+  "@watchAdToEarn": {
+    "description": "Button label for watching rewarded ad"
+  },
+  "buyMultiple10": "Buy 10",
+  "@buyMultiple10": {
+    "description": "Tooltip for buying 10 items"
+  },
+  "buyMultiple100": "Buy 100",
+  "@buyMultiple100": {
+    "description": "Tooltip for buying 100 items"
+  },
+  "rateApp": "Rate App",
+  "@rateApp": {
+    "description": "Button to rate the app"
+  }
+}
